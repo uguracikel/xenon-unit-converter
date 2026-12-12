@@ -1,0 +1,173 @@
+[1/10] Material Fonts                                              328ms
+[2/10] Gradle Wrapper                                               12ms
+[3/10] Flutter SDK
+  ├─ [1/5] sky_engine                                               77ms
+  ├─ [2/5] flutter_gpu                                              13ms
+  ├─ [3/5] flutter_patched_sdk                                     175ms
+  ├─ [4/5] flutter_patched_sdk_product                             157ms
+  └─ [5/5] windows-x64                                             920ms
+[10/10] windows-x64/font-subset                                     29ms
+Recreating project ....
+  .idea\libraries\Dart_SDK.xml (created)
+  .idea\libraries\KotlinJavaRuntime.xml (created)
+  .idea\modules.xml (created)
+  .idea\runConfigurations\main_dart.xml (created)
+  .idea\workspace.xml (created)
+  xenon_unit_converter.iml (created)
+  windows\.gitignore (created)
+  windows\CMakeLists.txt (created)
+  windows\flutter\CMakeLists.txt (created)
+  windows\runner\CMakeLists.txt (created)
+  windows\runner\flutter_window.cpp (created)
+  windows\runner\flutter_window.h (created)
+  windows\runner\main.cpp (created)
+  windows\runner\resource.h (created)
+  windows\runner\resources\app_icon.ico (created)
+  windows\runner\runner.exe.manifest (created)
+  windows\runner\Runner.rc (created)
+  windows\runner\utils.cpp (created)
+  windows\runner\utils.h (created)
+  windows\runner\win32_window.cpp (created)
+  windows\runner\win32_window.h (created)
+  test\widget_test.dart (created)
+Got dependencies.
+Upgrading analysis_options.yaml to exclude build and platform directories.
+Wrote 22 files.
+
+All done!
+You can find general documentation for Flutter at: https://docs.flutter.dev/
+Detailed API documentation is available at: https://api.flutter.dev/
+If you prefer video documentation, consider: https://www.youtube.com/c/flutterdev
+
+In order to run your application, type:
+
+  $ flutter run
+
+Your application code is in .\lib\main.dart.
+
+cmake ok
+rc ok
+main.cpp ok
+windows icon ok
+Resolving dependencies...
+Downloading packages...
+  archive 3.6.1 (4.7.1 available)
+  bidi 2.0.13 (3.0.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  image 4.3.0 (4.13.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  pdf 3.12.0 (3.13.1 available)
+  qr 3.0.3 (4.0.1 available)
+  share_plus 10.1.4 (13.3.1 available)
+  share_plus_platform_interface 5.0.2 (7.2.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+  win32 5.15.0 (6.4.0 available)
+  xml 6.6.1 (7.2.0 available)
+Got dependencies!
+13 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+[1/1] Windows SDK
+  ├─ [1/4] windows-x64-debug/windows-x64-flutter                 2,733ms
+  ├─ [2/4] windows-x64/flutter-cpp-client-wrapper                   12ms
+  ├─ [3/4] windows-x64-profile/windows-x64-flutter               2,044ms
+  └─ [4/4] windows-x64-release/windows-x64-flutter               1,970ms
+Building Windows application...                                    96.1s
+√ Built build\windows\x64\runner\Release\XenonUnitConverter.exe
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.1
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Program Files (x86)\Inno Setup 6\ISPPBuiltins.iss
+Parsing [Setup] section, line 12
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 14
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 23
+Parsing [Setup] section, line 24
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Parsing [Setup] section, line 29
+Parsing [Setup] section, line 30
+Parsing [Setup] section, line 31
+Parsing [Setup] section, line 32
+Parsing [Setup] section, line 33
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+Parsing [Languages] section, line 36
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Turkish.isl
+Parsing [Languages] section, line 37
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [Languages] section, line 36
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Turkish.isl
+Parsing [Languages] section, line 37
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Messages in script file
+Reading [Code] section
+Parsing [Tasks] section, line 40
+Parsing [Icons] section, line 47
+Parsing [Icons] section, line 48
+Parsing [Icons] section, line 49
+Parsing [Icons] section, line 50
+Parsing [Run] section, line 53
+Parsing [Files] section, line 43
+Parsing [Files] section, line 44
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\dartjni.dll
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\flutter_windows.dll
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\share_plus_plugin.dll
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\url_launcher_windows_plugin.dll
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\XenonUnitConverter.exe
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\app.so
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\icudtl.dat
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\AssetManifest.bin
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\FontManifest.json
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\NativeAssetsManifest.json
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\NOTICES.Z
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\DejaVuSans-Bold.ttf
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\assets\fonts\DejaVuSans.ttf
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\assets\icon\app_icon.png
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\fonts\MaterialIcons-Regular.otf
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\shaders\ink_sparkle.frag
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\build\windows\x64\runner\Release\data\flutter_assets\shaders\stretch_effect.frag
+   Compressing: D:\a\xenon-unit-converter\xenon-unit-converter\ci\..\docs\KULLANIM_KILAVUZU.md
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+
+Successful compile (8.765 sec). Resulting Setup program filename is:
+D:\a\xenon-unit-converter\xenon-unit-converter\dist\XenonUnitConverter-Kurulum-1.0.0-build4.exe
+
+    Directory: D:\a\xenon-unit-converter\xenon-unit-converter\dist
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---          12/12/2026  6:25 PM       12317212 XenonUnitConverter-Kurulum-1.0.0-build4.exe
+-a---          12/12/2026  6:25 PM       14512012 XenonUnitConverter-Tasinabilir-1.0.0-build4.zip
+

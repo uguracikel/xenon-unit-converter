@@ -1,0 +1,298 @@
+45 kategori, 427 birim yazıldı
+168 bilinen değer + 427 birim gidiş-dönüş denetlendi; hata: 0
+Resolving dependencies...
+Downloading packages...
++ _fe_analyzer_shared 111.0.0
++ analyzer 14.7.0
++ archive 3.6.1 (4.7.1 available)
++ args 2.7.0
++ async 2.13.1
++ barcode 2.2.9
++ bidi 2.0.13 (3.0.0 available)
++ boolean_selector 2.1.2
++ cli_config 0.2.0
++ cli_util 0.6.2
++ collection 1.19.1
++ convert 3.1.2
++ coverage 1.16.2
++ crypto 3.0.8
++ ffi 2.2.0
++ file 7.0.1
++ frontend_server_client 4.2.0
++ glob 2.2.0
++ http_multi_server 3.2.3
++ http_parser 4.1.3
++ image 4.3.0 (4.13.1 available)
++ io 1.1.0
++ lints 6.1.0
++ logging 1.3.0
++ matcher 0.12.20
++ meta 1.19.0
++ mime 2.1.0
++ package_config 3.0.0
++ path 1.9.1
++ path_parsing 1.1.0
++ pdf 3.12.0 (3.13.1 available)
++ petitparser 7.3.0
++ pool 1.5.3
++ pub_semver 2.2.1
++ qr 3.0.3 (4.0.1 available)
++ shelf 1.4.3
++ shelf_packages_handler 3.0.3
++ shelf_static 1.2.1
++ shelf_web_socket 3.0.0
++ source_map_stack_trace 2.1.2
++ source_maps 0.10.14
++ source_span 1.10.2
++ stack_trace 1.12.2
++ stream_channel 2.1.4
++ string_scanner 1.4.1
++ term_glyph 1.2.2
++ test 1.34.0
++ test_api 0.7.16
++ test_core 0.6.22
++ typed_data 1.4.0
++ vector_math 2.4.4
++ vm_service 15.4.0
++ watcher 1.2.1
++ web 1.1.2
++ web_socket 1.0.1
++ web_socket_channel 3.0.3
++ webkit_inspection_protocol 1.2.1
++ xml 6.6.1 (7.2.0 available)
++ yaml 3.1.4
+Changed 59 dependencies!
+6 packages have newer versions incompatible with dependency constraints.
+Try `dart pub outdated` for more information.
+Analyzing xenon_units_core...
+No issues found!
+00:00 +0: loading test/engine_test.dart
+00:00 +0: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 1.0 in → cm = 2.54
+00:00 +1: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 1.0 mi → km = 1.609344
+00:00 +2: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 1.0 nmi → m = 1852.0
+00:00 +3: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 100.0 m → ft = 328.0839895013123
+00:00 +4: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 100.0 m → yd = 109.36132983377078
+00:00 +5: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 100.0 m → in = 3937.0078740157483
+00:00 +6: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 100.0 m → cm = 10000.0
+00:00 +7: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 100.0 m → mm = 100000.0
+00:00 +8: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 1.0 ft → in = 12.0
+00:00 +9: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 1.0 yd → ft = 3.0
+00:00 +10: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 1.0 angstrom → nm = 0.1
+00:00 +11: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 1.0 ly → km = 9460730472580.8
+00:00 +12: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 1.0 in → thou = 1000.0
+00:00 +13: test/engine_test.dart: Bilinen dönüşüm sonuçları length: 72.0 point → in = 1.0
+00:00 +14: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 lb → g = 453.59237
+00:00 +15: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 kg → lb = 2.2046226218487757
+00:00 +16: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 st → kg = 6.35029318
+00:00 +17: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 oz → g = 28.349523125
+00:00 +18: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 ct → mg = 200.0
+00:00 +19: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 short_ton → kg = 907.18474
+00:00 +20: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 long_ton → kg = 1016.0469088
+00:00 +21: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 t → kg = 1000.0
+00:00 +22: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 lb → oz = 16.0
+00:00 +23: test/engine_test.dart: Bilinen dönüşüm sonuçları mass: 1.0 ozt → g = 31.1034768
+00:00 +24: test/engine_test.dart: Bilinen dönüşüm sonuçları area: 1.0 ha → donum = 10.0
+00:00 +25: test/engine_test.dart: Bilinen dönüşüm sonuçları area: 1.0 acre → m2 = 4046.8564224
+00:00 +26: test/engine_test.dart: Bilinen dönüşüm sonuçları area: 1.0 acre → ft2 = 43560.0
+00:00 +27: test/engine_test.dart: Bilinen dönüşüm sonuçları area: 1.0 ft2 → m2 = 0.09290304
+00:00 +28: test/engine_test.dart: Bilinen dönüşüm sonuçları area: 1.0 km2 → ha = 100.0
+00:00 +29: test/engine_test.dart: Bilinen dönüşüm sonuçları area: 1.0 m2 → cm2 = 10000.0
+00:00 +30: test/engine_test.dart: Bilinen dönüşüm sonuçları area: 1.0 ft2 → in2 = 144.0
+00:00 +31: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 gal_us → l = 3.785411784
+00:00 +32: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 gal_uk → l = 4.54609
+00:00 +33: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 bbl → l = 158.987294928
+00:00 +34: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 cup_us → ml = 236.5882365
+00:00 +35: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 floz_us → ml = 29.5735295625
+00:00 +36: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 ft3 → l = 28.316846592
+00:00 +37: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 qt_us → pt_us = 2.0
+00:00 +38: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 gal_us → floz_us = 128.0
+00:00 +39: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 m3 → l = 1000.0
+00:00 +40: test/engine_test.dart: Bilinen dönüşüm sonuçları volume: 1.0 in3 → cm3 = 16.387064
+00:00 +41: test/engine_test.dart: Bilinen dönüşüm sonuçları temperature: 100.0 c → f = 212.0
+00:00 +42: test/engine_test.dart: Bilinen dönüşüm sonuçları temperature: 0.0 c → K = 273.15
+00:00 +43: test/engine_test.dart: Bilinen dönüşüm sonuçları temperature: -40.0 c → f = -40.0
+00:00 +44: test/engine_test.dart: Bilinen dönüşüm sonuçları temperature: 32.0 f → c = 0.0
+00:00 +45: test/engine_test.dart: Bilinen dönüşüm sonuçları temperature: 0.0 K → f = -459.67
+00:00 +46: test/engine_test.dart: Bilinen dönüşüm sonuçları temperature: 491.67 r → c = 0.0
+00:00 +47: test/engine_test.dart: Bilinen dönüşüm sonuçları temperature: 80.0 re → c = 100.0
+00:00 +48: test/engine_test.dart: Bilinen dönüşüm sonuçları temperature: 37.0 c → f = 98.6
+00:00 +49: test/engine_test.dart: Bilinen dönüşüm sonuçları temperature: 300.0 K → c = 26.85
+00:00 +50: test/engine_test.dart: Bilinen dönüşüm sonuçları time: 1.0 day → min = 1440.0
+00:00 +51: test/engine_test.dart: Bilinen dönüşüm sonuçları time: 1.0 week → h = 168.0
+00:00 +52: test/engine_test.dart: Bilinen dönüşüm sonuçları time: 1.0 year → day = 365.2425
+00:00 +53: test/engine_test.dart: Bilinen dönüşüm sonuçları time: 1.0 h → ms = 3600000.0
+00:00 +54: test/engine_test.dart: Bilinen dönüşüm sonuçları speed: 100.0 kmh → mps = 27.77777777777778
+00:00 +55: test/engine_test.dart: Bilinen dönüşüm sonuçları speed: 60.0 mph → kmh = 96.56064
+00:00 +56: test/engine_test.dart: Bilinen dönüşüm sonuçları speed: 1.0 kn → kmh = 1.852
+00:00 +57: test/engine_test.dart: Bilinen dönüşüm sonuçları speed: 1.0 mps → fps = 3.280839895013123
+00:00 +58: test/engine_test.dart: Bilinen dönüşüm sonuçları pressure: 1.0 bar → psi = 14.503773773020923
+00:00 +59: test/engine_test.dart: Bilinen dönüşüm sonuçları pressure: 1.0 atm → torr = 760.0
+00:00 +60: test/engine_test.dart: Bilinen dönüşüm sonuçları pressure: 1.0 atm → bar = 1.01325
+00:00 +61: test/engine_test.dart: Bilinen dönüşüm sonuçları pressure: 1.0 psi → kPa = 6.894757293168361
+00:00 +62: test/engine_test.dart: Bilinen dönüşüm sonuçları pressure: 1.0 at → bar = 0.980665
+00:00 +63: test/engine_test.dart: Bilinen dönüşüm sonuçları pressure: 1.0 MPa → bar = 10.0
+00:00 +64: test/engine_test.dart: Bilinen dönüşüm sonuçları pressure: 1.0 atm → mmHg = 759.9998917
+00:00 +65: test/engine_test.dart: Bilinen dönüşüm sonuçları energy: 1.0 kWh → MJ = 3.6
+00:00 +66: test/engine_test.dart: Bilinen dönüşüm sonuçları energy: 1.0 kcal → kJ = 4.184
+00:00 +67: test/engine_test.dart: Bilinen dönüşüm sonuçları energy: 1.0 BTU → kJ = 1.05505585262
+00:00 +68: test/engine_test.dart: Bilinen dönüşüm sonuçları energy: 1.0 eV → J = 1.602176634e-19
+00:00 +69: test/engine_test.dart: Bilinen dönüşüm sonuçları energy: 1.0 kWh → BTU = 3412.141633127942
+00:00 +70: test/engine_test.dart: Bilinen dönüşüm sonuçları power: 1.0 hp → W = 745.6998715822702
+00:00 +71: test/engine_test.dart: Bilinen dönüşüm sonuçları power: 1.0 ps → W = 735.49875
+00:00 +72: test/engine_test.dart: Bilinen dönüşüm sonuçları power: 1.0 kW → hp = 1.3410220895950278
+00:00 +73: test/engine_test.dart: Bilinen dönüşüm sonuçları power: 1.0 tr → W = 3516.8528420667
+00:00 +74: test/engine_test.dart: Bilinen dönüşüm sonuçları power: 1.0 kW → btuh = 3412.141633127942
+00:00 +75: test/engine_test.dart: Bilinen dönüşüm sonuçları data: 1.0 GB → MB = 1000.0
+00:00 +76: test/engine_test.dart: Bilinen dönüşüm sonuçları data: 1.0 GiB → MiB = 1024.0
+00:00 +77: test/engine_test.dart: Bilinen dönüşüm sonuçları data: 1.0 GB → GiB = 0.9313225746154785
+00:00 +78: test/engine_test.dart: Bilinen dönüşüm sonuçları data: 1.0 byte → bit = 8.0
+00:00 +79: test/engine_test.dart: Bilinen dönüşüm sonuçları data: 1.0 MiB → byte = 1048576.0
+00:00 +80: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +81: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +82: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +83: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +84: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +85: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +86: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +87: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +88: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +89: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +90: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +91: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +92: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +93: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +94: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +95: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +96: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +97: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +98: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +99: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +100: test/tools_export_test.dart: Tekstil hesaplayıcı Kumaş: 150 cm en, 100 m, 200 GSM
+00:00 +101: test/engine_test.dart: Bilinen dönüşüm sonuçları force: 1.0 kgf → N = 9.80665
+00:00 +102: test/tools_export_test.dart: Tekstil hesaplayıcı Tül gramajdan GSM
+00:00 +103: test/tools_export_test.dart: Tekstil hesaplayıcı Tül gramajdan GSM
+00:00 +104: test/engine_test.dart: Bilinen dönüşüm sonuçları force: 1.0 N → dyn = 100000.0
+00:00 +105: test/tools_export_test.dart: Tekstil hesaplayıcı İplik uzunluğu / ağırlığı
+00:00 +106: test/engine_test.dart: Bilinen dönüşüm sonuçları force: 1.0 kN → lbf = 224.80894309971046
+00:00 +107: test/tools_export_test.dart: Tekstil hesaplayıcı Geçersiz girişte Türkçe hata
+00:00 +108: test/tools_export_test.dart: Tekstil hesaplayıcı Geçersiz girişte Türkçe hata
+00:00 +109: test/tools_export_test.dart: Tekstil hesaplayıcı Geçersiz girişte Türkçe hata
+00:00 +110: test/tools_export_test.dart: Tekstil hesaplayıcı Geçersiz girişte Türkçe hata
+00:00 +111: test/tools_export_test.dart: Tekstil hesaplayıcı Geçersiz girişte Türkçe hata
+00:00 +112: test/tools_export_test.dart: Tekstil hesaplayıcı Geçersiz girişte Türkçe hata
+00:00 +113: test/tools_export_test.dart: Tekstil hesaplayıcı Geçersiz girişte Türkçe hata
+00:00 +114: test/engine_test.dart: Bilinen dönüşüm sonuçları flow: 1.0 ls → m3h = 3.6
+00:00 +115: test/tools_export_test.dart: Metal / profil ağırlığı Çelik sac 1000×2000×2 mm = 31,4 kg
+00:00 +116: test/tools_export_test.dart: Metal / profil ağırlığı Çelik sac 1000×2000×2 mm = 31,4 kg
+00:00 +117: test/engine_test.dart: Bilinen dönüşüm sonuçları mass_flow: 1.0 th → kgh = 1000.0
+00:00 +118: test/tools_export_test.dart: Metal / profil ağırlığı Ø20 mm çelik mil ≈ 2,466 kg/m
+00:00 +119: test/engine_test.dart: Bilinen dönüşüm sonuçları yarn_count: 150.0 den → dtex = 166.66666666666666
+00:00 +120: test/tools_export_test.dart: Metal / profil ağırlığı 40×40×2 kutu profil kesiti 304 mm²
+00:00 +121: test/tools_export_test.dart: Metal / profil ağırlığı 40×40×2 kutu profil kesiti 304 mm²
+00:00 +122: test/engine_test.dart: Bilinen dönüşüm sonuçları yarn_count: 100.0 dtex → den = 90.0
+00:00 +123: test/tools_export_test.dart: Metal / profil ağırlığı Köşebent 50×50×5 kesiti 475 mm²
+00:00 +124: test/tools_export_test.dart: Metal / profil ağırlığı Köşebent 50×50×5 kesiti 475 mm²
+00:00 +125: test/engine_test.dart: Bilinen dönüşüm sonuçları yarn_count: 50.0 Nm → tex = 20.0
+00:00 +126: test/tools_export_test.dart: Metal / profil ağırlığı Boru: et kalınlığı çok büyükse hata
+00:00 +127: test/engine_test.dart: Bilinen dönüşüm sonuçları yarn_count: 30.0 Ne → Nm = 50.80085452054672
+00:00 +128: test/tools_export_test.dart: Paket / koli 1000 adet, koli 24, palet 40 koli
+00:00 +129: test/tools_export_test.dart: Paket / koli 1000 adet, koli 24, palet 40 koli
+00:00 +130: test/engine_test.dart: Bilinen dönüşüm sonuçları yarn_count: 1.0 gm → tex = 1000.0
+00:00 +131: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +132: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +133: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +134: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +135: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +136: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +137: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +138: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +139: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +140: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +141: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +142: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +143: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +144: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +145: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +146: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +147: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +148: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +149: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +150: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +151: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +152: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +153: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +154: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +155: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +156: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +157: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +158: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +159: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +160: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +161: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +162: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +163: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +164: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +165: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +166: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +167: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +168: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +169: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +170: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +171: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +172: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +173: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +174: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +175: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +176: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +177: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +178: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +179: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +180: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +181: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +182: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +183: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +184: test/tools_export_test.dart: Referans tabloları Gauge tablosu veritabanından üretilir
+00:00 +185: test/engine_test.dart: Yaklaşık / kesin ayrımı Yaklaşık birim sonucu yaklaşık işaretlenir
+00:00 +186: test/tools_export_test.dart: Referans tabloları Tüm tablolarda satır uzunlukları sütunlarla aynı
+00:00 +187: test/tools_export_test.dart: Referans tabloları Tüm tablolarda satır uzunlukları sütunlarla aynı
+00:00 +188: test/tools_export_test.dart: Referans tabloları Tüm tablolarda satır uzunlukları sütunlarla aynı
+00:00 +189: test/engine_test.dart: Veritabanı bütünlüğü Kategori ve birim kimlikleri benzersiz, temel birim katsayısı 1
+00:00 +190: test/tools_export_test.dart: Dışa aktarma CSV: BOM, ayırıcı ve tırnaklama
+00:00 +191: test/tools_export_test.dart: Dışa aktarma CSV: BOM, ayırıcı ve tırnaklama
+00:00 +192: test/engine_test.dart: Veritabanı bütünlüğü Her kategori için çapraz dönüşüm (ilk ↔ son birim) gidiş-dönüş
+00:00 +193: test/tools_export_test.dart: Dışa aktarma XLSX geçerli bir ZIP ve sayfa içerir
+00:00 +194: test/tools_export_test.dart: Dışa aktarma XLSX geçerli bir ZIP ve sayfa içerir
+00:00 +195: test/tools_export_test.dart: Dışa aktarma XLSX geçerli bir ZIP ve sayfa içerir
+00:00 +196: test/tools_export_test.dart: Dışa aktarma XLSX geçerli bir ZIP ve sayfa içerir
+00:00 +197: test/tools_export_test.dart: Dışa aktarma XLSX geçerli bir ZIP ve sayfa içerir
+00:00 +198: test/tools_export_test.dart: Dışa aktarma PDF üretilir (Türkçe yazı tipiyle)
+00:00 +199: test/tools_export_test.dart: Güncelleme altyapısı Sürüm karşılaştırma
+00:00 +200: test/tools_export_test.dart: Güncelleme altyapısı GitHub sürüm JSON ayrıştırma ve platform dosyası
+00:00 +201: test/expression_format_test.dart: İfade çözücü Öncelik ve parantez
+00:00 +202: test/expression_format_test.dart: İfade çözücü Fonksiyonlar ve sabitler
+00:00 +203: test/expression_format_test.dart: İfade çözücü Değişken
+00:00 +204: test/expression_format_test.dart: İfade çözücü Bilimsel gösterim
+00:00 +205: test/expression_format_test.dart: İfade çözücü Hatalar Türkçe ve anlaşılır
+00:00 +206: test/expression_format_test.dart: Sayı girişi ayrıştırma Türkçe biçim
+00:00 +207: test/expression_format_test.dart: Sayı girişi ayrıştırma İngilizce biçim
+00:00 +208: test/expression_format_test.dart: Sayı girişi ayrıştırma Bilimsel ve ifade
+00:00 +209: test/expression_format_test.dart: Sayı girişi ayrıştırma Geçersiz giriş null
+00:00 +210: test/expression_format_test.dart: Sayı biçimlendirme Binlik ve ondalık ayırıcı
+00:00 +211: test/expression_format_test.dart: Sayı biçimlendirme Ondalık basamak ve sıfır kırpma
+00:00 +212: test/expression_format_test.dart: Sayı biçimlendirme Sıfır ve negatif
+00:00 +213: test/expression_format_test.dart: Sayı biçimlendirme Bilimsel gösterim
+00:00 +214: test/expression_format_test.dart: Sayı biçimlendirme Biçimlenen sonuç tekrar ayrıştırılabilir
+00:00 +215: test/expression_format_test.dart: Akıllı arama ve hızlı sorgu Türkçe karakter duyarsız arama
+00:00 +216: test/expression_format_test.dart: Akıllı arama ve hızlı sorgu Hızlı sorgu: "100 km to mi"
+00:00 +217: test/expression_format_test.dart: Akıllı arama ve hızlı sorgu Hızlı sorgu: "5 ft kaç cm"
+00:00 +218: test/expression_format_test.dart: Akıllı arama ve hızlı sorgu Hızlı sorgu: "37,5 °C °F" ve "150 denye dtex"
+00:00 +219: test/expression_format_test.dart: Akıllı arama ve hızlı sorgu Hızlı sorgu: hedefsiz "100 m" ve anlamsız giriş
+00:00 +220: test/currency_test.dart: TCMB Tarih ve kurlar okunur
+00:00 +221: test/currency_test.dart: TCMB Birim (100 JPY) ve eksik kurlar doğru işlenir
+00:00 +222: test/currency_test.dart: TCMB Dönüşüm kategorisi ve motor
+00:00 +223: test/currency_test.dart: TCMB Akıllı sorgu: "100 dolar kaç tl"
+00:00 +224: test/currency_test.dart: TCMB JSON ile saklanıp geri yüklenir
+00:00 +225: test/currency_test.dart: TCMB Boş veri hata verir
+00:00 +226: test/currency_test.dart: ECB yedek kaynak EUR tabanından TRY karşılığı
+00:00 +227: test/currency_test.dart: Derleme numaralı sürüm karşılaştırma Aynı sürüm, daha büyük derleme numarası daha yenidir
+00:00 +228: All tests passed!
