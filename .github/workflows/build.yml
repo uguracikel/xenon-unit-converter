@@ -177,3 +177,21 @@ jobs:
             **Windows 10/11:** `XenonUnitConverter-Kurulum-*.exe` (yönetici izni gerekmez) veya `XenonUnitConverter-Tasinabilir-*.zip`.
             **Android:** çoğu telefon için `*-arm64-v8a.apk`; emin değilseniz `*-universal.apk`; eski 32 bit telefonlar için `*-armeabi-v7a.apk`.
           files: dist/*
+
+  binaries:
+    name: Derlenmiş dosyaları builds dalına yaz
+    if: github.event_name != 'pull_request'
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: XenonUnitConverter-*, path: dist, merge-multiple: true }
+      - name: builds dalına yaz
+        shell: bash
+        run: |
+          cd dist
+          echo "run ${{ github.run_number }} commit ${{ github.sha }}" > BUILD.txt
+          git init -q -b builds
+          git config user.name ci && git config user.email ci@example.com
+          git add -A && git commit -qm "builds ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" builds
