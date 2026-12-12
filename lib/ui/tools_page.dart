@@ -59,7 +59,7 @@ class ToolsPage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: wide ? 3 : 1,
-            mainAxisExtent: 104,
+            mainAxisExtent: 124,
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
           ),
@@ -78,7 +78,8 @@ class ToolsPage extends StatelessWidget {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(t.title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                    Text(t.title,
+                        maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
                     const SizedBox(height: 3),
                     Text(t.subtitle,
                         maxLines: 2,

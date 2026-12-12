@@ -126,7 +126,7 @@ class _ComparePageState extends State<ComparePage> {
                   label: Text(s.t('change')),
                   onPressed: () async {
                     final id = await pickCategory(context);
-                    if (id == null || !mounted) return;
+                    if (id == null || !context.mounted) return;
                     _setCategory(AppScope.read(context).catalog.category(id)!);
                   },
                 ),

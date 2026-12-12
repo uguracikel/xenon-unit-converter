@@ -256,7 +256,7 @@ class _ConverterPageState extends State<ConverterPage> {
             ? null
             : () => ExportService.shareText(
                 context,
-                '${app.fmt(v!)} ${fromU.symbol} = ${result!.approximate ? '≈ ' : ''}${app.fmt(result!.value)} ${toU.symbol}\n'
+                '${app.fmt(v!)} ${fromU.symbol} = ${result!.approximate ? '≈ ' : ''}${app.fmt(result.value)} ${toU.symbol}\n'
                 '— Xenon Unit Converter',
                 subject: _cat.name(app.lang)),
       ),

@@ -401,7 +401,7 @@ class _QuickConvertCardState extends State<QuickConvertCard> {
             label: Text(s.t('change')),
             onPressed: () async {
               final id = await pickCategory(context);
-              if (id == null || !mounted) return;
+              if (id == null || !context.mounted) return;
               final c = AppScope.read(context).catalog.category(id)!;
               setState(() {
                 _cat = id;
