@@ -1,0 +1,15 @@
+name: xenon_units_core
+description: XENON UNIT CONVERTER hesaplama çekirdeği — birim veritabanı, dönüşüm motoru, ifade çözücü, biçimlendirme, tekstil/metal hesapları ve dışa aktarma. Arayüzden bağımsız, saf Dart.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  archive: ">=3.6.1 <4.0.0"
+  pdf: ">=3.10.8 <4.0.0"
+
+dev_dependencies:
+  test: ">=1.25.0 <2.0.0"
+  lints: ">=4.0.0 <7.0.0"

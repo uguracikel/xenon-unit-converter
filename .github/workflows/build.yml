@@ -1,0 +1,179 @@
+name: Derle
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERSION: 1.0.${{ github.run_number }}
+
+jobs:
+  core:
+    name: Çekirdek testleri
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - name: Veritabanı üretimi güncel mi?
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tool/units_source.py 2>&1 | tee core.log
+          git diff --exit-code -- assets/data/units.json packages/xenon_units_core/lib/src/data/builtin_units.dart 2>&1 | tee -a core.log
+      - name: Python ayna motoru (bilinen değerler)
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tool/verify_engine.py 2>&1 | tee -a core.log
+      - name: Dart analiz + testler
+        shell: bash
+        run: |
+          set -o pipefail
+          cd packages/xenon_units_core
+          { dart pub get && dart analyze --no-fatal-warnings && dart test -r expanded; } 2>&1 | tee -a ../../core.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: log-core, path: core.log, if-no-files-found: ignore }
+
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Platform dosyaları
+        shell: bash
+        run: |
+          set -o pipefail
+          { flutter create --platforms=android --org com.uguracikel --project-name xenon_unit_converter . && rm -f test/widget_test.dart && python3 ci/patch_platforms.py; } 2>&1 | tee android.log
+      - name: Analiz
+        shell: bash
+        run: |
+          set -o pipefail
+          { flutter pub get && flutter analyze --no-fatal-infos --no-fatal-warnings lib test; } 2>&1 | tee -a android.log
+      - name: Widget testleri
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          flutter test 2>&1 | tail -60 | tee -a android.log
+      - name: APK derle
+        shell: bash
+        run: |
+          set -o pipefail
+          flutter build apk --release --split-per-abi --build-name=$VERSION --build-number=${{ github.run_number }} --dart-define=APP_VERSION=$VERSION 2>&1 | tail -150 | tee -a android.log
+          flutter build apk --release --build-name=$VERSION --build-number=${{ github.run_number }} --dart-define=APP_VERSION=$VERSION 2>&1 | tail -20 | tee -a android.log
+          mkdir -p dist
+          for f in build/app/outputs/flutter-apk/app-*-release.apk; do
+            abi=$(basename "$f" | sed -E 's/app-(.*)-release.apk/\1/')
+            cp "$f" "dist/XenonUnitConverter-$VERSION-$abi.apk"
+          done
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/XenonUnitConverter-$VERSION-universal.apk"
+          ls -la dist | tee -a android.log
+      - uses: actions/upload-artifact@v4
+        with: { name: XenonUnitConverter-Android, path: dist/*.apk }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: log-android, path: android.log, if-no-files-found: ignore }
+
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flutter kur (stable)
+        shell: pwsh
+        run: |
+          git clone --depth 1 -b stable https://github.com/flutter/flutter.git C:\flutter
+          "C:\flutter\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          C:\flutter\bin\flutter.bat config --no-analytics
+          C:\flutter\bin\flutter.bat --version
+      - name: Platform dosyaları
+        shell: bash
+        run: |
+          set -o pipefail
+          { flutter create --platforms=windows --org com.uguracikel --project-name xenon_unit_converter . && rm -f test/widget_test.dart && python ci/patch_platforms.py; } 2>&1 | tee windows.log
+      - name: Uygulamayı derle
+        shell: bash
+        run: |
+          set -o pipefail
+          { flutter pub get && flutter build windows --release --build-name=$VERSION --build-number=${{ github.run_number }} --dart-define=APP_VERSION=$VERSION; } 2>&1 | tail -150 | tee -a windows.log
+      - name: Kurulum (EXE) ve taşınabilir ZIP
+        shell: pwsh
+        env:
+          XENON_VERSION: ${{ env.VERSION }}
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\iscc.exe" ci\installer.iss 2>&1 | Tee-Object -Append windows.log
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath "dist\XenonUnitConverter-Tasinabilir-$env:XENON_VERSION.zip"
+          Get-ChildItem dist | Tee-Object -Append windows.log
+      - uses: actions/upload-artifact@v4
+        with: { name: XenonUnitConverter-Windows, path: dist/* }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: log-windows, path: windows.log, if-no-files-found: ignore }
+
+  report:
+    name: Günlükleri yayınla
+    if: always() && github.event_name != 'pull_request'
+    needs: [core, android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: log-*, path: logs, merge-multiple: true }
+      - name: ci-logs dalına yaz
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out && cp logs/*.log out/ 2>/dev/null || true
+          for id in $(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs --jq '.jobs[] | select(.conclusion=="failure") | .id'); do
+            curl -sL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/${{ github.repository }}/actions/jobs/$id/logs | sed 's/\x1b\[[0-9;]*m//g' | grep -viE "^\S+Z\s+(Downloading|Resolving|  \+)" | tail -250 >> out/failed.log || true
+          done
+          cat > out/status.txt <<EOF
+          run: ${{ github.run_number }} commit: ${{ github.sha }}
+          core: ${{ needs.core.result }}
+          android: ${{ needs.android.result }}
+          windows: ${{ needs.windows.result }}
+          url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EOF
+          cd out
+          git init -q -b ci-logs
+          git config user.name ci && git config user.email ci@example.com
+          git add -A && git commit -qm "ci ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-logs
+
+  release:
+    name: Sürüm yayınla
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: [core, android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: XenonUnitConverter-*, path: dist, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v1.0.{0}', github.run_number) }}
+          name: Xenon Unit Converter ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('1.0.{0}', github.run_number) }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          body: |
+            **XENON UNIT CONVERTER** — Tüm Birimler Tek Uygulamada.
+
+            **Windows 10/11:** `XenonUnitConverter-Kurulum-*.exe` (yönetici izni gerekmez) veya `XenonUnitConverter-Tasinabilir-*.zip`.
+            **Android:** çoğu telefon için `*-arm64-v8a.apk`; emin değilseniz `*-universal.apk`; eski 32 bit telefonlar için `*-armeabi-v7a.apk`.
+          files: dist/*
