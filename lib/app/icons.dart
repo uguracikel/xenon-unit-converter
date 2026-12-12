@@ -55,6 +55,7 @@ const Map<String, IconData> kCategoryIcons = {
   'star': Icons.star,
   'science': Icons.science,
   'calculate': Icons.calculate,
+  'currency_exchange': Icons.currency_exchange,
 };
 
 IconData iconFor(String name) => kCategoryIcons[name] ?? Icons.category;
@@ -62,6 +63,7 @@ IconData iconFor(String name) => kCategoryIcons[name] ?? Icons.category;
 /// Grup ikonları.
 const Map<String, IconData> kGroupIcons = {
   'general': Icons.public,
+  'finance': Icons.currency_exchange,
   'engineering': Icons.engineering,
   'electric': Icons.electric_bolt,
   'digital': Icons.memory,

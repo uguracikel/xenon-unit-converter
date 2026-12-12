@@ -10,6 +10,7 @@ Android ve Windows 10/11 için tek kod tabanlı (Flutter) evrensel birim dönü�
 - **Tekstil:** GSM, oz/yd², denye, tex/dtex, Ne/Nm/kamgarn/keten numaraları, kumaş en-boy-ağırlık, iplik uzunluk-ağırlık, adet/düzine/gros
 - **Sanayi:** sac/tel gauge (MSG, galvaniz, paslanmaz, SWG, AWG), boru NPS/DN/dış çap, metal-profil ağırlığı, koli/palet hesabı
 - **Özel birimler ve formüller:** katsayı veya `x` formülüyle yeni birim, yeni kategori (ölçü sistemi), JSON yedekleme
+- **Döviz:** TCMB günlük kurları (yedek: ECB), çevrimdışı saklama, döviz/efektif alış-satış seçimi
 - Favoriler, son kullanılanlar, geçmiş, karşılaştırma, hesap makinesi, CSV / Excel / PDF dışa aktarma, koyu/açık tema, Android paylaşımı, güncelleme denetimi
 
 Kullanım kılavuzu: [docs/KULLANIM_KILAVUZU.md](docs/KULLANIM_KILAVUZU.md)
@@ -87,7 +88,7 @@ Farklı kategorilerdeki birimler birbirine dönüştürülmez. Negatif değer, m
 `android/` ve `windows/` klasörleri depoda tutulmaz. `flutter create` ile üretilir, `ci/patch_platforms.py` ile ad, ikon, imza ve pencere boyutu uygulanır.
 
 ### Sürüm ve güncelleme
-- Sürüm numarası CI'da `1.0.<çalıştırma no>` olarak atanır ve `--dart-define=APP_VERSION` ile uygulamaya geçirilir. `v*` etiketi kullanılırsa etiketin adı sürüm olur.
+- Sürüm (`1.0.0`) `pubspec.yaml` dosyasından okunur ve elle değiştirilmedikçe sabit kalır. Her CI derlemesinde yalnızca **derleme numarası** (çalıştırma no) artar: Android `versionCode`, Windows dosya sürümü `1.0.0.<derleme>`, dosya adları `...-1.0.0-build<no>-...`, sürüm etiketi `v1.0.0-build<no>`. Uygulamaya `--dart-define=APP_VERSION` ve `APP_BUILD` ile geçirilir.
 - Uygulama açılışta `UPDATE_REPO` deposunun (varsayılan `uguracikel/xenon-unit-converter`) son sürümünü GitHub API'den denetler. **Özel (private) depoların sürümleri kimlik doğrulaması olmadan okunamaz.** Güncelleme bildirimi için ya depo herkese açık olmalı ya da ayrı, herkese açık bir sürüm deposu kullanılıp derlemeye `--dart-define=UPDATE_REPO=kullanici/depo` eklenmelidir.
 
 ### MSIX (isteğe bağlı)

@@ -229,6 +229,25 @@ const Map<String, List<String>> _strings = {
   'clearHistory': ['Geçmişi temizle', 'Clear history'],
   'clearHistoryConfirm': ['Tüm dönüşüm geçmişi silinsin mi?', 'Delete all conversion history?'],
 
+  // Döviz
+  'currencySection': ['Döviz kurları', 'Exchange rates'],
+  'rateType': ['Kullanılacak kur (TCMB)', 'Rate type (CBRT)'],
+  'autoRates': ['Kurları otomatik güncelle', 'Update rates automatically'],
+  'autoRatesDesc': [
+    'Açılışta, kurlar 3 saatten eskiyse TCMB\'den indirir (ulaşılamazsa ECB). İnternet yokken son kurlar kullanılır.',
+    'On start, downloads rates older than 3 hours from CBRT (ECB as fallback). Last rates are used offline.'
+  ],
+  'refreshRates': ['Kurları şimdi güncelle', 'Update rates now'],
+  'ratesUpdated': ['Döviz kurları güncellendi', 'Exchange rates updated'],
+  'ratesNone': ['Henüz kur indirilmedi', 'No rates downloaded yet'],
+  'ratesPrompt': [
+    'Para birimi çevirmek için güncel döviz kurlarını bir kez indirin (TCMB). Sonra internetsiz de çalışır.',
+    'Download current exchange rates once to convert currencies. Works offline afterwards.'
+  ],
+  'rateDate': ['Kur tarihi', 'Rate date'],
+  'currenciesLower': ['para birimi', 'currencies'],
+  'build': ['derleme', 'build'],
+
   // Ayarlar
   'appearance': ['Görünüm ve dil', 'Appearance & language'],
   'language': ['Dil', 'Language'],

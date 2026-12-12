@@ -31,6 +31,11 @@ class _AppShellState extends State<AppShell> {
     if (!_updateChecked) {
       _updateChecked = true;
       final app = AppScope.read(context);
+      if (app.settings.autoRates && app.ratesStale) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) app.refreshRates();
+        });
+      }
       if (app.settings.autoUpdate) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) UpdateService.check(context, silent: true);

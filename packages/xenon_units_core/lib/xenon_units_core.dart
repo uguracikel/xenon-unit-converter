@@ -3,6 +3,7 @@ library;
 
 export 'src/calculators.dart';
 export 'src/catalog.dart';
+export 'src/currency.dart';
 export 'src/custom_units.dart';
 export 'src/engine.dart';
 export 'src/export.dart';

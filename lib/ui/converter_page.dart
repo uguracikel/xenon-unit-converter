@@ -55,7 +55,7 @@ class _ConverterPageState extends State<ConverterPage> {
   String? _validUnit(String? id) => (id != null && _cat.unit(id) != null) ? id : null;
 
   String _defaultFrom() {
-    const prefs = ['m', 'kg', 'm2', 'l', 'c', 'h', 'kmh', 'bar', 'kWh', 'kW', 'GB', 'Mbps', 'deg', 'l100km', 'gsm', 'den', 'mm_g'];
+    const prefs = ['USD', 'm', 'kg', 'm2', 'l', 'c', 'h', 'kmh', 'bar', 'kWh', 'kW', 'GB', 'Mbps', 'deg', 'l100km', 'gsm', 'den', 'mm_g'];
     for (final p in prefs) {
       if (_cat.unit(p) != null) return p;
     }
@@ -64,6 +64,7 @@ class _ConverterPageState extends State<ConverterPage> {
 
   String _defaultTo(String from) {
     const pairs = {
+      'USD': 'TRY',
       'm': 'ft', 'kg': 'lb', 'm2': 'ft2', 'l': 'gal_us', 'c': 'f', 'h': 'min', 'kmh': 'mph', 'bar': 'psi',
       'kWh': 'MJ', 'kW': 'hp', 'GB': 'GiB', 'Mbps': 'MBps', 'deg': 'rad', 'l100km': 'kml', 'gsm': 'ozyd2',
       'den': 'dtex', 'mm_g': 'ga_steel',
@@ -244,6 +245,21 @@ class _ConverterPageState extends State<ConverterPage> {
     final fav = app.isFavorite(_cat.id, _from, _to);
 
     final actions = <Widget>[
+      if (_cat.id == 'currency')
+        app.ratesLoading
+            ? const Padding(
+                padding: EdgeInsets.all(12),
+                child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+              )
+            : IconButton(
+                tooltip: s.t('refreshRates'),
+                icon: const Icon(Icons.refresh),
+                onPressed: () async {
+                  final err = await app.refreshRates();
+                  if (!context.mounted) return;
+                  showSnack(context, err ?? s.t('ratesUpdated'));
+                },
+              ),
       IconButton(
         tooltip: fav ? s.t('removeFavorite') : s.t('addFavorite'),
         icon: Icon(fav ? Icons.star : Icons.star_border, color: fav ? Colors.amber : null),

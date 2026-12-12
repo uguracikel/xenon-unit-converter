@@ -5,7 +5,7 @@ import 'package:xenon_unit_converter/main.dart';
 
 AppController _controller() {
   final c = AppController();
-  c.settings = const AppSettings(autoUpdate: false);
+  c.settings = const AppSettings(autoUpdate: false, autoRates: false);
   return c;
 }
 

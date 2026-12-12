@@ -19,8 +19,8 @@ class UpdateService {
       if (!silent) messenger.showSnackBar(SnackBar(content: Text(s.t('updateCheckFailed'))));
       return;
     }
-    if (compareVersions(info.version, kAppVersion) <= 0) {
-      if (!silent) messenger.showSnackBar(SnackBar(content: Text('${s.t('upToDate')} ($kAppVersion)')));
+    if (compareVersions(info.version, kAppFullVersion) <= 0) {
+      if (!silent) messenger.showSnackBar(SnackBar(content: Text('${s.t('upToDate')} ($kAppVersion · ${s.t('build')} $kAppBuild)')));
       return;
     }
     final platform = Platform.isAndroid ? 'android' : (Platform.isWindows ? 'windows' : 'other');
@@ -33,7 +33,7 @@ class UpdateService {
           width: 460,
           child: SingleChildScrollView(
             child: Text(
-              '${s.t('currentVersion')}: $kAppVersion\n\n${info.notes.trim().isEmpty ? '' : info.notes.trim()}',
+              '${s.t('currentVersion')}: $kAppVersion (${s.t('build')} $kAppBuild)\n\n${info.notes.trim().isEmpty ? '' : info.notes.trim()}',
             ),
           ),
         ),

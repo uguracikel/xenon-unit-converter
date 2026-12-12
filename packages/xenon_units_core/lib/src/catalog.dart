@@ -17,6 +17,10 @@ class UnitCatalog {
   UnitCatalog._(this.version, this.groups, this.categories)
       : _byId = {for (final c in categories) c.id: c};
 
+  /// Hazır parçalardan katalog.
+  factory UnitCatalog.fromParts(String version, List<GroupDef> groups, List<CategoryDef> categories) =>
+      UnitCatalog._(version, groups, categories);
+
   static UnitCatalog? _builtin;
 
   /// Uygulamaya gömülü veritabanı (önbellekli).
@@ -90,6 +94,23 @@ class UnitCatalog {
       gs.add(const GroupDef('custom', 'Özel Birimlerim', 'My Custom Units'));
     }
     return UnitCatalog._(version, gs, cats);
+  }
+}
+
+extension UnitCatalogExtra on UnitCatalog {
+  /// Çalışma anında üretilen kategorileri (ör. döviz) ekler; aynı kimlik varsa değiştirir.
+  UnitCatalog withCategories(List<CategoryDef> extra, {List<GroupDef> extraGroups = const []}) {
+    final cats = <CategoryDef>[
+      for (final c in categories)
+        if (!extra.any((e) => e.id == c.id)) c,
+    ];
+    // Ek kategoriler ilgili grubun başına, yoksa listenin başına.
+    cats.insertAll(0, extra);
+    final gs = <GroupDef>[...groups];
+    for (final g in extraGroups.reversed) {
+      if (!gs.any((x) => x.id == g.id)) gs.insert(gs.isEmpty ? 0 : 1, g);
+    }
+    return UnitCatalog.fromParts(version, gs, cats);
   }
 }
 

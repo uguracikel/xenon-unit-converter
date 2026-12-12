@@ -98,6 +98,41 @@ class SettingsPage extends StatelessWidget {
               ),
             ]),
           ),
+          SectionTitle(s.t('currencySection'), icon: Icons.currency_exchange),
+          XCard(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(s.t('rateType'), style: const TextStyle(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 8),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final t in RateType.values)
+                  ChoiceChip(
+                    label: Text(rateTypeLabel(t, app.lang)),
+                    selected: st.rateType == t,
+                    onSelected: (_) => app.updateSettings(st.copyWith(rateType: t)),
+                  ),
+              ]),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(s.t('autoRates')),
+                subtitle: Text(s.t('autoRatesDesc')),
+                value: st.autoRates,
+                onChanged: (v) => app.updateSettings(st.copyWith(autoRates: v)),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: app.ratesLoading
+                    ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.refresh),
+                title: Text(s.t('refreshRates')),
+                subtitle: Text(app.ratesError ??
+                    (app.currency == null
+                        ? s.t('ratesNone')
+                        : '${app.currency!.source} · ${s.t('rateDate')}: ${formatRateDate(app.currency!.date)} · '
+                            '${app.currency!.rates.length + 1} ${s.t('currenciesLower')}')),
+                onTap: app.ratesLoading ? null : () => app.refreshRates(),
+              ),
+            ]),
+          ),
           SectionTitle(s.t('updates'), icon: Icons.system_update_alt),
           XCard(
             child: Column(children: [
@@ -112,7 +147,7 @@ class SettingsPage extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.refresh),
                 title: Text(s.t('checkUpdates')),
-                subtitle: Text('${s.t('currentVersion')}: $kAppVersion'),
+                subtitle: Text('${s.t('currentVersion')}: $kAppVersion (${s.t('build')} $kAppBuild)'),
                 onTap: () => UpdateService.check(context),
               ),
             ]),
@@ -166,7 +201,7 @@ class SettingsPage extends StatelessWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Text('XENON UNIT CONVERTER', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
                     Text(s.t('slogan')),
-                    Text('v$kAppVersion · ${s.t('dbVersion')} ${app.catalog.version}',
+                    Text('v$kAppVersion · ${s.t('build')} $kAppBuild · ${s.t('dbVersion')} ${app.catalog.version}',
                         style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.6))),
                   ]),
                 ),

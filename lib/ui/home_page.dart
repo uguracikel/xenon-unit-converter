@@ -61,6 +61,20 @@ class _HomePageState extends State<HomePage> {
       children.addAll([
         SectionTitle(s.t('quickAccess'), icon: Icons.bolt),
         const QuickAccessPanel(),
+        if (app.currency == null) ...[
+          const SizedBox(height: 12),
+          XCard(
+            child: Row(children: [
+              const Icon(Icons.currency_exchange),
+              const SizedBox(width: 12),
+              Expanded(child: Text(app.ratesError ?? s.t('ratesPrompt'))),
+              const SizedBox(width: 8),
+              app.ratesLoading
+                  ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
+                  : FilledButton.tonal(onPressed: () => app.refreshRates(), child: Text(s.t('download'))),
+            ]),
+          ),
+        ],
         SectionTitle(s.t('quickConvert'), icon: Icons.flash_on),
         const QuickConvertCard(),
         ..._favorites(context, app),
@@ -311,6 +325,8 @@ class QuickAccessPanel extends StatelessWidget {
     final app = AppScope.of(context);
     final items = buildToolItems(context);
     final shortcuts = [
+      ('USD ↔ TRY', const ConvRequest('currency', fromId: 'USD', toId: 'TRY', value: '100')),
+      ('EUR ↔ TRY', const ConvRequest('currency', fromId: 'EUR', toId: 'TRY', value: '100')),
       ('m ↔ yd', const ConvRequest('length', fromId: 'm', toId: 'yd')),
       ('GSM ↔ oz/yd²', const ConvRequest('fabric_weight', fromId: 'gsm', toId: 'ozyd2')),
       ('den ↔ dtex', const ConvRequest('yarn_count', fromId: 'den', toId: 'dtex')),

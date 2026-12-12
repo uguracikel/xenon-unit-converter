@@ -8,6 +8,12 @@ import 'storage.dart';
 /// Uygulama sürümü (CI derlemesinde --dart-define=APP_VERSION=... ile verilir).
 const String kAppVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.0');
 
+/// Derleme numarası (her CI derlemesinde artar; Android versionCode ile aynı).
+const String kAppBuild = String.fromEnvironment('APP_BUILD', defaultValue: '0');
+
+/// Güncelleme karşılaştırması için tam sürüm: "1.0.0+12".
+const String kAppFullVersion = '$kAppVersion+$kAppBuild';
+
 /// Güncellemelerin denetlendiği GitHub deposu (herkese açık sürüm deposu olmalı).
 const String kUpdateRepo = String.fromEnvironment('UPDATE_REPO', defaultValue: 'uguracikel/xenon-unit-converter');
 
@@ -19,6 +25,8 @@ class AppSettings {
   final bool thousands;
   final ScientificMode scientific;
   final bool autoUpdate;
+  final RateType rateType;
+  final bool autoRates;
 
   const AppSettings({
     this.lang = 'tr',
@@ -28,6 +36,8 @@ class AppSettings {
     this.thousands = true,
     this.scientific = ScientificMode.auto,
     this.autoUpdate = true,
+    this.rateType = RateType.forexSelling,
+    this.autoRates = true,
   });
 
   AppSettings copyWith({
@@ -38,6 +48,8 @@ class AppSettings {
     bool? thousands,
     ScientificMode? scientific,
     bool? autoUpdate,
+    RateType? rateType,
+    bool? autoRates,
   }) =>
       AppSettings(
         lang: lang ?? this.lang,
@@ -47,6 +59,8 @@ class AppSettings {
         thousands: thousands ?? this.thousands,
         scientific: scientific ?? this.scientific,
         autoUpdate: autoUpdate ?? this.autoUpdate,
+        rateType: rateType ?? this.rateType,
+        autoRates: autoRates ?? this.autoRates,
       );
 
   Map<String, dynamic> toJson() => {
@@ -57,6 +71,8 @@ class AppSettings {
         'thousands': thousands,
         'sci': scientific.name,
         'autoUpdate': autoUpdate,
+        'rateType': rateType.name,
+        'autoRates': autoRates,
       };
 
   static AppSettings fromJson(Map<String, dynamic>? j) {
@@ -81,6 +97,8 @@ class AppSettings {
       thousands: j['thousands'] != false,
       scientific: scientificModeFromString(j['sci'] as String?),
       autoUpdate: j['autoUpdate'] != false,
+      rateType: rateTypeFromString(j['rateType'] as String?),
+      autoRates: j['autoRates'] != false,
     );
   }
 }
@@ -167,6 +185,11 @@ class AppController extends ChangeNotifier {
   Map<String, dynamic> lastConversion = {};
   List<String> customErrors = [];
 
+  /// Son indirilen döviz kurları (çevrimdışı kullanım için saklanır).
+  CurrencySnapshot? currency;
+  bool ratesLoading = false;
+  String? ratesError;
+
   UnitCatalog catalog = UnitCatalog.builtin();
   ConversionEngine engine = ConversionEngine(UnitCatalog.builtin());
 
@@ -225,6 +248,7 @@ class AppController extends ChangeNotifier {
     }
     final last = data['last'];
     lastConversion = last is Map ? last.cast<String, dynamic>() : <String, dynamic>{};
+    currency = CurrencySnapshot.fromJson(data['currency']);
     _rebuildCatalog();
     loaded = true;
     notifyListeners();
@@ -232,11 +256,19 @@ class AppController extends ChangeNotifier {
 
   void _rebuildCatalog() {
     final errors = <String>[];
-    catalog = UnitCatalog.builtin().withCustom(
+    var c = UnitCatalog.builtin().withCustom(
       customCategories: customCategories,
       customUnits: customUnits,
       errors: errors,
     );
+    final cur = currency;
+    if (cur != null) {
+      c = c.withCategories(
+        [buildCurrencyCategory(cur, settings.rateType)],
+        extraGroups: const [GroupDef('finance', 'Para ve Döviz', 'Money & Currency')],
+      );
+    }
+    catalog = c;
     engine = ConversionEngine(catalog);
     customErrors = errors;
   }
@@ -250,6 +282,7 @@ class AppController extends ChangeNotifier {
         'customUnits': customUnits,
         'multiTargets': multiTargets,
         'last': lastConversion,
+        if (currency != null) 'currency': currency!.toJson(),
       };
 
   void _changed({bool save = true}) {
@@ -271,8 +304,36 @@ class AppController extends ChangeNotifier {
 
   // ───── Ayarlar ─────
   void updateSettings(AppSettings s) {
+    final rebuild = s.rateType != settings.rateType;
     settings = s;
+    if (rebuild) _rebuildCatalog();
     _changed();
+  }
+
+  // ───── Döviz kurları ─────
+  /// Kurlar eski mi? (3 saatten eski veya hiç indirilmemiş)
+  bool get ratesStale =>
+      currency == null || DateTime.now().difference(currency!.fetchedAt) > const Duration(hours: 3);
+
+  /// Kurları internetten indirir. Başarılıysa `null`, değilse hata metni döner.
+  Future<String?> refreshRates() async {
+    if (ratesLoading) return null;
+    ratesLoading = true;
+    ratesError = null;
+    notifyListeners();
+    final snap = await fetchCurrencyRates();
+    ratesLoading = false;
+    if (snap == null) {
+      ratesError = lang == 'en'
+          ? 'Could not download exchange rates. Check your internet connection.'
+          : 'Döviz kurları indirilemedi. İnternet bağlantınızı kontrol edin.';
+      notifyListeners();
+      return ratesError;
+    }
+    currency = snap;
+    _rebuildCatalog();
+    _changed();
+    return null;
   }
 
   // ───── Favoriler ─────
@@ -456,6 +517,7 @@ class AppController extends ChangeNotifier {
     multiTargets.clear();
     lastConversion = {};
     settings = AppSettings(lang: settings.lang);
+    // Döviz kurları kullanıcı verisi değildir; saklanmaya devam eder.
     _rebuildCatalog();
     _changed();
   }

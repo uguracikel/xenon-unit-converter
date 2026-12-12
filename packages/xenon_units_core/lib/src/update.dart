@@ -1,13 +1,24 @@
 import 'dart:convert';
 import 'dart:io';
 
-/// Semantik sürüm karşılaştırma ("v1.0.12" < "1.0.15"). a<b → negatif.
+/// Sürüm karşılaştırma ("v1.0.12" < "1.0.15"). Derleme numarası da karşılaştırılır:
+/// "1.0.0+5", "1.0.0-build5" ve "v1.0.0-b5" biçimleri → [1,0,0,5]. a<b → negatif.
 int compareVersions(String a, String b) {
   List<int> parts(String v) {
     var s = v.trim();
     if (s.startsWith('v') || s.startsWith('V')) s = s.substring(1);
+    var build = 0;
+    final m = RegExp(r'(?:\+|-build|-b)(\d+)$').firstMatch(s);
+    if (m != null) {
+      build = int.parse(m.group(1)!);
+      s = s.substring(0, m.start);
+    }
     s = s.split('+').first.split('-').first;
-    return [for (final p in s.split('.')) int.tryParse(p) ?? 0];
+    final nums = [for (final p in s.split('.')) int.tryParse(p) ?? 0];
+    while (nums.length < 3) {
+      nums.add(0);
+    }
+    return [...nums.take(3), build];
   }
 
   final x = parts(a);

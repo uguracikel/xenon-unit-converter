@@ -61,7 +61,14 @@ Windows'ta ve geniş ekranlarda ekran iki panele ayrılır: solda arama ve kateg
 
 ---
 
-## 4. Araçlar
+## 4. Para birimi (döviz)
+- İlk kullanımda ana ekrandaki **Döviz kurlarını indir** düğmesine dokunun ya da internete bağlıyken uygulamayı açın; kurlar TCMB'den otomatik indirilir. TCMB'ye ulaşılamazsa Avrupa Merkez Bankası (ECB) referans kurları kullanılır.
+- Kurlar saklanır, internet yokken son indirilen kurlarla çalışılır. Dönüştürücüde kaynak ve **kur tarihi** her zaman gösterilir. ↻ düğmesi kurları yeniler.
+- Ayarlar → Döviz kurları bölümünden **döviz alış/satış** veya **efektif alış/satış** kurunu seçebilirsiniz.
+- Akıllı aramada `100 dolar kaç tl`, `250 euro tl` gibi yazabilirsiniz. "Aynı anda tüm birimler" listesi 100 TL'nin tüm dövizlerdeki karşılığını gösterir.
+- Kurlar bilgi amaçlıdır; bankaların uyguladığı kurlar farklı olabilir.
+
+## 5. Araçlar
 
 ### Hesap makinesi
 `+ − × ÷ ^ %`, parantez, `sqrt, ln, log, sin, cos, tan…`, `pi` ve `e` desteklenir. Trigonometrik fonksiyonlar radyan kullanır. **=** sonucu hesaplar ve hesap şeridine ekler. **Sonucu dönüştür** düğmesiyle kategori seçip sonucu doğrudan dönüştürücüye aktarabilirsiniz.
@@ -91,7 +98,7 @@ Tablolarda arama yapabilirsiniz. Bir hücreye dokunmak değeri kopyalar. Tablola
 
 ---
 
-## 5. Özel birimler ve formüller
+## 6. Özel birimler ve formüller
 
 Yeni bir ölçü sistemi çıktığında uygulamanın güncellenmesini beklemenize gerek yoktur.
 
@@ -107,12 +114,12 @@ Yeni bir ölçü sistemi çıktığında uygulamanın güncellenmesini beklemeni
 
 ---
 
-## 6. Geçmiş
+## 7. Geçmiş
 Her dönüşüm, değer girildikten kısa bir süre sonra otomatik olarak kaydedilir (en fazla 500 kayıt). Bir kayda dokunmak o dönüşümü yeniden açar. Telefonda bir kaydı sola kaydırarak, Windows'ta çöp kutusu simgesiyle silebilirsiniz. **Geçmişi temizle** tüm kayıtları siler. Geçmiş CSV, Excel veya PDF olarak dışa aktarılabilir.
 
 ---
 
-## 7. Ayarlar
+## 8. Ayarlar
 - **Dil:** Türkçe / English.
 - **Tema:** Koyu (varsayılan), Açık, Sistem.
 - **Ondalık basamak:** 0–15 arası.
@@ -124,7 +131,7 @@ Her dönüşüm, değer girildikten kısa bir süre sonra otomatik olarak kayded
 
 ---
 
-## 8. Dışa aktarılan dosyalar nereye kaydedilir?
+## 9. Dışa aktarılan dosyalar nereye kaydedilir?
 - **Windows:** `İndirilenler\Xenon Unit Converter\` klasörüne kaydedilir. Bildirimdeki **Aç** düğmesi dosyayı açar.
 - **Android:** Paylaşım menüsü açılır. Dosyayı Drive'a, e-postaya, WhatsApp'a veya "Dosyalar"a kaydedebilirsiniz.
 
@@ -132,7 +139,7 @@ CSV dosyaları Türkçe Excel'in doğrudan açabileceği biçimde (noktalı virg
 
 ---
 
-## 9. Hata mesajları
+## 10. Hata mesajları
 
 | Mesaj | Anlamı |
 |---|---|
@@ -145,7 +152,7 @@ CSV dosyaları Türkçe Excel'in doğrudan açabileceği biçimde (noktalı virg
 
 ---
 
-## 10. Doğruluk hakkında
+## 11. Doğruluk hakkında
 - Katsayılar NIST SP 811, BIPM SI Broşürü ve uluslararası tanımlara dayanır (1 inç = 25,4 mm, 1 lb = 0,45359237 kg, 1 cal = 4,184 J…).
 - Hesaplamalar 64 bit kayan nokta (yaklaşık 15–16 anlamlı basamak) ile yapılır. Ekranda en fazla 15 anlamlı basamak gösterilir.
 - Gauge, boru, ayakkabı ve beden tabloları referans amaçlıdır. Üreticiye göre küçük farklar olabilir.

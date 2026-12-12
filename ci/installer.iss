@@ -3,12 +3,17 @@
 #if AppVersion == ""
   #define AppVersion "1.0.0"
 #endif
+#define AppBuild GetEnv("XENON_BUILD")
+#if AppBuild == ""
+  #define AppBuild "0"
+#endif
 
 [Setup]
 AppId={{9B3E5A71-2C4D-4F8A-B7E1-5D0C6A2F9E34}
 AppName=Xenon Unit Converter
-AppVersion={#AppVersion}
-AppVerName=Xenon Unit Converter {#AppVersion}
+AppVersion={#AppVersion} (derleme {#AppBuild})
+AppVerName=Xenon Unit Converter {#AppVersion} (derleme {#AppBuild})
+VersionInfoVersion={#AppVersion}.{#AppBuild}
 AppPublisher=uguracikel.com.tr
 AppPublisherURL=https://uguracikel.com.tr
 AppComments=Tüm Birimler Tek Uygulamada.
@@ -16,7 +21,7 @@ DefaultDirName={localappdata}\Programs\XenonUnitConverter
 DefaultGroupName=Xenon Unit Converter
 PrivilegesRequired=lowest
 OutputDir=..\dist
-OutputBaseFilename=XenonUnitConverter-Kurulum-{#AppVersion}
+OutputBaseFilename=XenonUnitConverter-Kurulum-{#AppVersion}-build{#AppBuild}
 SetupIconFile=icons\app_icon.ico
 Compression=lzma2
 SolidCompression=yes
